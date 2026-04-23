@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+
+const friendRequestSchema = new mongoose.Schema({
+  senderId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+  receiverId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+  status: { type: String, enum: ['pending', 'accepted', 'declined'], default: 'pending' },
+  createdAt: { type: Date, default: Date.now }
+});
+
+friendRequestSchema.index({ senderId: 1, receiverId: 1, status: 1 });
+
+export const FriendRequest = mongoose.model('FriendRequest', friendRequestSchema);
